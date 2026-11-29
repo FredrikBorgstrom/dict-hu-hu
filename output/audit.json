@@ -4,8 +4,8 @@
   "source": {
     "retention_baseline": {
       "file": "hungarian_hu_hu_ispell.txt",
-      "sha256": "48cecd96dd039adc49ae4dd435dbe50f7f706e68a9d1f653066d6223e32f1e33",
-      "words": 2179798
+      "sha256": "d1fd6e80f6564ae5a34d7f4b82003a47bacfb1347a49de754bf1ff5d0ff23547",
+      "words": 2179796
     },
     "current_candidate": {
       "path": "../../abcx3_bun/artifacts/Hungarian Anaphoric Possessive 2026-10-17/source-expansion/hungarian_hu_hu_ispell.txt",
@@ -47,18 +47,18 @@
       "count": 1777,
       "sha256": "5d4c6f155699bcacd8e5b25f953b0994e0f841bafdf2f4cd5de1a726e4a52823"
     },
-    "gameplay_overrides_sha256": "dd55147c8ae3a935f42788d6f5b58abfd409afe3f98d9a2dacfb548cddae6cdb",
+    "gameplay_overrides_sha256": "4e581c2f3e2b3fb04c8093aa88760dd3126f8c3684da82a6710994e7ce4f328e",
     "ordinary_possessives": {
       "provenance_file": "ordinary-possessive-evidence.tsv.gz",
       "licensed_candidates": 986419,
-      "accepted_noun_vocabulary_sha256": "e7f201161e9ef5ae82d151d47ccb61d9b2860af5f52e06d82c236cca27f9f522",
+      "accepted_noun_vocabulary_sha256": "ba41e9553436104cf790b94a9df41cb556550c15a05a0c7c7368d2a7d5631b49",
       "surface_approval_families_excluded": true,
       "maximum_suffix_applications": 1
     },
     "anaphoric_possessives": {
       "provenance_file": "anaphoric-possessive-evidence.tsv.gz",
       "licensed_candidates": 162689,
-      "accepted_noun_vocabulary_sha256": "e7f201161e9ef5ae82d151d47ccb61d9b2860af5f52e06d82c236cca27f9f522",
+      "accepted_noun_vocabulary_sha256": "ba41e9553436104cf790b94a9df41cb556550c15a05a0c7c7368d2a7d5631b49",
       "surface_approval_families_excluded": true,
       "essive_ul_excluded": true,
       "maximum_suffix_applications": 1
@@ -68,7 +68,7 @@
       "source_licensed_candidates": 1493937,
       "licensed_candidates": 402927,
       "corroborated_candidates": 383369,
-      "accepted_anchor_vocabulary_sha256": "e7f201161e9ef5ae82d151d47ccb61d9b2860af5f52e06d82c236cca27f9f522",
+      "accepted_anchor_vocabulary_sha256": "ba41e9553436104cf790b94a9df41cb556550c15a05a0c7c7368d2a7d5631b49",
       "identical_morphdb_lexical_analysis_required": true,
       "surface_approval_families_excluded": true,
       "maximum_suffix_applications": 2
@@ -76,7 +76,7 @@
     "ordinary_suffix_continuations": {
       "provenance_file": "ordinary-continuation-evidence.tsv.gz",
       "licensed_candidates": 323757,
-      "accepted_intermediate_vocabulary_sha256": "e7f201161e9ef5ae82d151d47ccb61d9b2860af5f52e06d82c236cca27f9f522",
+      "accepted_intermediate_vocabulary_sha256": "ba41e9553436104cf790b94a9df41cb556550c15a05a0c7c7368d2a7d5631b49",
       "surface_approval_families_excluded": true,
       "maximum_suffix_applications": 2
     }
@@ -2921,6 +2921,7 @@
       "citadellai",
       "citáltsági",
       "ciánozási",
+      "co",
       "colonkénti",
       "cos",
       "cosec",
@@ -6928,16 +6929,16 @@
     "lemma_removed_surface_count": 1708
   },
   "counts": {
-    "accepted": 2179796,
-    "accepted_additions": 13971,
+    "accepted": 2179795,
+    "accepted_additions": 13970,
     "current_candidates": 4759570,
     "external_candidates": 42483,
-    "rejected": 2622257,
+    "rejected": 2622258,
     "rejected_from_current": 2593745,
     "total_candidates": 4802053,
-    "final_unique_words": 2179796,
-    "lemma_index_surfaces": 2179796,
-    "lemma_index_mappings": 2412313,
+    "final_unique_words": 2179795,
+    "lemma_index_surfaces": 2179795,
+    "lemma_index_mappings": 2412312,
     "lemma_index_shards": 523
   },
   "reason_counts": {
@@ -6956,11 +6957,11 @@
     "morphdb_proper_name_only": 21094,
     "no_independent_evidence": 717522,
     "pending_plural_possessive_review": 239987,
-    "quality_8_corpus_core": 398709,
+    "quality_8_corpus_core": 398708,
     "required_one_letter": 4,
     "reviewed_lemma_removal": 1708,
     "reviewed_surface_addition": 2140,
-    "reviewed_surface_removal": 4639,
+    "reviewed_surface_removal": 4640,
     "strong_plural_possessive_usage": 1319,
     "unattested_generated_kor_form": 64720,
     "unconfirmed_external_compound_headword_inflection": 23788,
@@ -6972,7 +6973,7 @@
   },
   "accepted_length_counts": {
     "1": 4,
-    "2": 124,
+    "2": 123,
     "3": 938,
     "4": 4729,
     "5": 22226,
@@ -8094,7 +8095,7 @@
       "ss"
     ]
   },
-  "output_sha256": "d1fd6e80f6564ae5a34d7f4b82003a47bacfb1347a49de754bf1ff5d0ff23547",
+  "output_sha256": "ed26d8bfdb161757dfbe7932cc00baf6ca07300ee05ddd42f42e9c8b12ed3b67",
   "artifacts": {
     "candidate": "hungarian_hu_hu_evidence_candidate.txt",
     "evidence": "evidence.tsv.gz",
@@ -8104,8 +8105,8 @@
   "lemma_index": {
     "schema_version": 1,
     "relative_path": "definitions/hu/surface-lemma/v1",
-    "surface_count": 2179796,
-    "mapping_count": 2412313,
+    "surface_count": 2179795,
+    "mapping_count": 2412312,
     "shard_count": 523,
     "self_mappings_added_for_unmapped_surfaces": 0,
     "external_headword_mappings_added_for_unmapped_surfaces": 0

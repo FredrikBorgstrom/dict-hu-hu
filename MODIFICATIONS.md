@@ -9,6 +9,12 @@ complete license is in `COPYING.MPL`.
 
 ## Change history
 
+- **2026-11-28 (player feedback):** Removed the exact surface `co`, which is
+  not a Hungarian word; it came only from morphdb.hu as an interjection and is
+  absent from the Magyar Ispell dictionary. Evidence:
+  `lexical_corrections/2026-11-28-co.md`. Published to all three Hungarian
+  modes.
+
 - **2026-11-23 (native review):** Removed the exact surfaces `gyűl` and
   `fűl`, the bare forms of the ik-verbs `gyűlik` and `fűlik`, which a native
   speaker confirmed are not standard without `-ik`. Every other form of both

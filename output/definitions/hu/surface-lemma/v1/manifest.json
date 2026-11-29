@@ -3,8 +3,8 @@
   "language_code": "hu",
   "format": "gzip TSV: surface<TAB>comma-separated lemmas",
   "sharding": "UTF-8 hex of first two Unicode letters",
-  "surface_count": 5492739,
-  "mapping_count": 6284927,
+  "surface_count": 5492738,
+  "mapping_count": 6284926,
   "shards": {
     "61": {
       "surface_count": 1,
@@ -187,8 +187,8 @@
       "sha256": "59cd62a144d94b776a6ae1ab90159af8aa6fce30e753200db096b97bdedbc2e2"
     },
     "636f": {
-      "surface_count": 3219,
-      "sha256": "a226c12e397fed6f615e91c9d48527e4465ac57d07d6be6c6295ad779b7866ed"
+      "surface_count": 3218,
+      "sha256": "400aeeb084b35dd3ce8def2f1552c8557dc0193de12f3ce2778bdd0577ba8735"
     },
     "6372": {
       "surface_count": 30,
