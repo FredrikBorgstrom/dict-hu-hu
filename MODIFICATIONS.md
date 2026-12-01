@@ -9,6 +9,12 @@ complete license is in `COPYING.MPL`.
 
 ## Change history
 
+- **2026-12-01 (player feedback):** Added `fagyis` (213 surfaces, after the
+  `csokis` paradigm) and `flex` (241 surfaces, after the `szex` paradigm) as
+  reviewed surfaces, on Webcorpus evidence. Evidence:
+  `lexical_corrections/2026-12-01-fagyis-flex.md`. Published to all three
+  Hungarian modes (`flex` forms not in classic, which has no X tile).
+
 - **2026-12-01 (tile segmentation fix, generator 1.4 / mixed 2.1):** Fixed
   four causes of wrong physical tiles at compound and suffix seams, found by
   the dictionary-proposal validation. (1) `cssz`, `zssz` and `szzs` are two

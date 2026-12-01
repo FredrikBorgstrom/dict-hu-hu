@@ -3,8 +3,8 @@
   "language_code": "hu",
   "format": "gzip TSV: surface<TAB>comma-separated lemmas",
   "sharding": "UTF-8 hex of first two Unicode letters",
-  "surface_count": 5492738,
-  "mapping_count": 6284926,
+  "surface_count": 5493192,
+  "mapping_count": 6285380,
   "shards": {
     "61": {
       "surface_count": 1,
@@ -383,8 +383,8 @@
       "sha256": "70821d0b15133fc2f4d5fc5da1b8f6da9f8aadcce26e2741e674c3d74a6e05e5"
     },
     "6661": {
-      "surface_count": 49432,
-      "sha256": "dbf469e0e61e4b597f1cb46b9e4adb6ae742747ddf4b2b416cf04f3bb2c976c7"
+      "surface_count": 49645,
+      "sha256": "cb732508a9026ace048597d17e40537bef3e541e3cfad7a9daaffaae5460e0fb"
     },
     "6665": {
       "surface_count": 75266,
@@ -399,8 +399,8 @@
       "sha256": "9b6611bbf610964daa828d1870fec16528cef7629e34b2c9856030470b8c6512"
     },
     "666c": {
-      "surface_count": 8238,
-      "sha256": "180fc81f18c6cc556bbcf5b5b48800512c5427643e00a37d85afa3898f96a53d"
+      "surface_count": 8479,
+      "sha256": "2665f92b1d7c41aa2654d03d56c454c5eadcbbf9c3a86d113d82f28adba2895e"
     },
     "666f": {
       "surface_count": 54118,
