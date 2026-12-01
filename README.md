@@ -70,10 +70,16 @@ tile identifiers. It is generated without modifying the ordinary word list.
 Shortened doubles use the written physical tiles: `ccs → C | CS`,
 `ggy → G | GY`, `lly → L | LY`, `nny → N | NY`, `ssz → S | SZ`,
 `tty → T | TY`, and `zzs → Z | ZS`. For example, `petty` is `P | E | T | TY`.
-Full doubling at compound boundaries remains unchanged. Generator 1.3 also
+Full doubling at compound boundaries remains unchanged. Since generator 1.4 a
+shortened double never takes a letter that completes a digraph with the one
+before it (`kulcsszó` is `K | U | L | CS | SZ | Ó`), and a word that starts
+with its lemma keeps the lemma's tile breaks (`spiccszerű` is
+`S | P | I | C | C | SZ | E | R | Ű`). Generator 1.3 also
 retains the previously accepted full-digraph arrangements as compatibility
 aliases so existing boards remain valid; it does not change tile values or
-historical scores. Runtime aliases precede the `# Preferred physical tile
+historical scores. Generator 1.4 is the exception: by decision on
+2026-12-01 it drops the wrong arrangements of the words it corrects, and
+their aliases, instead of keeping them. Runtime aliases precede the `# Preferred physical tile
 sequences` section. The reviewable source has one preferred row per surface;
 seed-player word lists select only those preferred rows. Audits distinguish
 accepted surfaces, compatibility aliases, and total runtime entries.

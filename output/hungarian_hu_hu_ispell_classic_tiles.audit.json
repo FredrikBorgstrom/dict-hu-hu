@@ -25,7 +25,7 @@
     "ty": 0,
     "zs": 0
   },
-  "generatorVersion": "1.3.0",
+  "generatorVersion": "1.4.0",
   "input": {
     "path": "output/hungarian_hu_hu_ispell.txt",
     "sha256": "ed26d8bfdb161757dfbe7932cc00baf6ca07300ee05ddd42f42e9c8b12ed3b67",
@@ -95,16 +95,16 @@
       }
     },
     "lemmaDirectory": "output/definitions/hu/surface-lemma/v1",
-    "surfaceCount": 2179795
+    "surfaceCount": 5492738
   },
   "output": {
     "acceptedEntries": 2165498,
-    "compatibilityAliases": 18761,
-    "runtimeEntries": 2184259,
+    "compatibilityAliases": 18734,
+    "runtimeEntries": 2184232,
     "runtimePath": "output/hungarian_hu_hu_ispell_classic_tiles.tsv",
-    "runtimeSha256": "65ad7895cdf1c816fea96791e36d97be3f40c04f6a02ebeb725e301bd5ea1db9",
+    "runtimeSha256": "aa70ba64490c9cc04161115cd6ff554e34884093644ddff8ff400fafef58b451",
     "sourcePath": "output/hungarian_hu_hu_ispell_classic_tiles.source.tsv.gz",
-    "sourceSha256": "ab44123c487bf600b0bc3a8b2622a809cce8debe1feb9687601bd0dac20f5b34"
+    "sourceSha256": "ddbfd7543d222c9b920837ed16f8e72ccf484de77125fcc23f8fa88d59406fdb"
   },
   "override": {
     "count": 6,
@@ -154,18 +154,19 @@
   "rendererDiagnosticMismatchCount": 0,
   "resolutionCounts": {
     "authoritativeBoundary": 2624,
-    "morphology": 290989,
-    "orthography": 1871880,
-    "override": 6
+    "morphology": 274124,
+    "orthography": 1888743,
+    "override": 6,
+    "prefixWord": 2
   },
   "roundTripFailures": [],
   "schemaVersion": 1,
   "shortenedDoublingCounts": {
-    "cs": 1746,
+    "cs": 1745,
     "gy": 1060,
     "ly": 721,
     "ny": 2623,
-    "sz": 9969,
+    "sz": 9943,
     "ty": 2609,
     "zs": 55
   },

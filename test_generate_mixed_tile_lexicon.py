@@ -81,6 +81,24 @@ class MixedTileLexiconTest(unittest.TestCase):
         self.assertEqual(canonical, ("S", "ZS", "A"))
         self.assertEqual(reason["resolution"], "morphology")
 
+    def test_mixed_only_analysis_keeps_whole_digraphs_at_seams(self):
+        # Reported 2026-11-30: kulcsszó, szétsült, szászsága lacked the
+        # arrangements with CS SZ, initial SZ and SZ S respectively.
+        canonical, _ = resolve_segmentation("kulcsszó", {}, {"kulcsszó": ("kulcsszó",)}, BoundaryIndex({}))
+        self.assertEqual(canonical, ("K", "U", "L", "CS", "SZ", "Ó"))
+        self.assertEqual(
+            set(arrangements("kulcsszó", canonical)),
+            {tuple(spelling.split()) for spelling in (
+                "K U L CS SZ Ó", "K U L CS S Z Ó", "K U L C S SZ Ó", "K U L C S S Z Ó")},
+        )
+        canonical, _ = resolve_segmentation("szétsült", {}, {"szétsült": ("sül",)}, BoundaryIndex({}))
+        self.assertEqual(canonical, ("SZ", "É", "T", "S", "Ü", "L", "T"))
+        lemmas = {"szászsága": ("szász", "szászság"), "szászság": ("szász", "szászság"), "szász": ("szász",)}
+        canonical, evidence = resolve_segmentation("szászsága", {}, lemmas, BoundaryIndex({}))
+        self.assertEqual(canonical, ("SZ", "Á", "SZ", "S", "Á", "G", "A"))
+        self.assertEqual(evidence["resolution"], "morphology")
+        self.assertNotIn(("SZ", "Á", "S", "ZS", "Á", "G", "A"), arrangements("szászsága", canonical))
+
     def test_unresolved_analysis_and_failed_seed_write_leave_outputs_unchanged(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

@@ -899,8 +899,6 @@ AwcDAR0dAQ	bebassza
 AwcDAR0dIBA	bebasszuk
 AwcDAR0dIBQQ	bebasszunk
 AwcDAR8fFgo	bebattyog
-AwcEHR0X	becsszó
-AwcEHR0XGwE	becsszóra
 AwcFBQcR	beccsel
 AwcFBQg	beccsé
 AwcFFh0dARQ	becsosszan
@@ -1109,7 +1107,6 @@ AwgRChgbBQUI	bélgörccsé
 AwgbGB0dBwo	bérösszeg
 AwgbGB0dBwoH	bérösszege
 AwgbGB0dBwoI	bérösszegé
-AwglHR0OFCM	bézsszínű
 AwgmJgcR	bézzsel
 Aw0EBxodHQcR	bicepsszel
 Aw0EBxodHQg	bicepsszé
@@ -1729,7 +1726,6 @@ BQEgHR0BEQ	csausszal
 BQEgHR0C	csausszá
 BQIQAhUVARE	csákánnyal
 BQIQAhUVAg	csákánnyá
-BQcEHR0WGhc	csecsszopó
 BQcFBQcR	cseccsel
 BQcFBQg	cseccsé
 BQcKBxISBxE	csegellyel
@@ -1828,7 +1824,6 @@ BSAdHQEUFx4	csusszanót
 BSAdHQEUHQ	csusszansz
 BSAdHQEUHg	csusszant
 BSAdHQEUJAE	csusszanva
-BSEEHR0HGyQ	csúcsszerv
 BSEFBQER	csúccsal
 BSEFBQI	csúccsá
 BSEdHQ	csússz
@@ -1902,9 +1897,6 @@ BgcdHQcbHiIR	desszertül
 BggRIB4CFRUN	délutánnyi
 BggTFh0dARE	démosszal
 BggTFh0dAg	démosszá
-Bg0EHR0WEw8	dicsszomj
-Bg0EHR0WEw8B	dicsszomja
-Bg0EHR0WEw8I	dicsszomjé
 Bg0FBQcR	diccsel
 Bg0FBQg	diccsé
 Bg0FCQgVFQg	dicsfénnyé
@@ -5396,7 +5388,6 @@ ChgFBQcR	göccsel
 ChgFBQg	göccsé
 ChgGCBUVBxE	gödénnyel
 ChgGCBUVCA	gödénnyé
-ChgbBB0dBxsj	görcsszerű
 ChgbBQUHEQ	görccsel
 ChgbBQUI	görccsé
 ChgbCBUVBxE	görénnyel
@@ -7977,9 +7968,6 @@ EBsWHR0WJRc	krosszozó
 EBsWHR0WJRcQ	krosszozók
 ECARAQUFARE	kulaccsal
 ECARAQUFAg	kulaccsá
-ECARBB0dAhM	kulcsszám
-ECARBB0dBxsj	kulcsszerű
-ECARBB0dFw	kulcsszó
 ECARBQUBEQ	kulccsal
 ECARBQUC	kulccsá
 ECARDRMCHR0C	kulimásszá
@@ -12407,7 +12395,6 @@ GgEPBx0dARE	pajesszal
 GgEPBx0dAg	pajesszá
 GgEPBx0dBxE	pajesszel
 GgEPBx0dCA	pajesszé
-GgEPJR0dBxsj	pajzsszerű
 GgEPJiYBEQ	pajzzsal
 GgEPJiYC	pajzzsá
 GgEQFhECHR0B	pakolássza
@@ -12421,7 +12408,6 @@ GgEUBQUC	panccsá
 GgEaDRsgHR0C	papirusszá
 GgEaIAUFARE	papuccsal
 GgEaIAUFAg	papuccsá
-GgEbARQEHR0X	parancsszó
 GgEbARQFBQER	paranccsal
 GgEbARQFBQI	paranccsá
 GgEbAhUVARE	paránnyal
@@ -14666,12 +14652,6 @@ GwIBEAEdHQE	ráakassza
 GwIBEAEdHQIQ	ráakasszák
 GwIBEAEdHRYU	ráakasszon
 GwIDAR0dAQ	rábassza
-GwIEHR0HGyM	rácsszerű
-GwIEHR0HGyMG	rácsszerűd
-GwIEHR0HGyMQ	rácsszerűk
-GwIEHR0HGyMT	rácsszerűm
-GwIEHR0HGyMU	rácsszerűn
-GwIEHR0HGyMe	rácsszerűt
 GwIFBQER	ráccsal
 GwIFBQI	ráccsá
 GwIFIR0dFhQ	rácsússzon
@@ -14910,7 +14890,6 @@ Gw0fHwcUHhw	rittyents
 Gw0fHwcUHhwG	rittyentsd
 Gw0fHwcUHhwH	rittyentse
 Gw0fHwcUHiQH	rittyentve
-Gw0lHR0BERMB	rizsszalma
 Gw0mJgcR	rizzsel
 Gw0mJgg	rizzsé
 GxYLAR0d	rogyassz
@@ -14976,7 +14955,6 @@ GxYMAR0dIBQQ	rohasszunk
 GxYTASILCwcR	romaüggyel
 GxYTAyAdHQER	rombusszal
 GxYTAyAdHQI	rombusszá
-GxYUBB0dBxsj	roncsszerű
 GxYUBQUBEQ	ronccsal
 GxYUBQUC	ronccsá
 GxYUCwsBEQ	ronggyal
@@ -15830,7 +15808,6 @@ HBgbCBUVBxE	sörénnyel
 HBgbCBUVCA	sörénnyé
 HBgkCBUVBxE	sövénnyel
 HBgkCBUVCA	sövénnyé
-HBoNBQUlBxsj	spiccszerű
 HB4BBg0WFRUN	stadionnyi
 HB4BCQkCJiYC	staffázzsá
 HB4CHiAdHQER	státusszal
@@ -17280,8 +17257,6 @@ HhgbEQcdHSIQ	törlesszük
 HhgbHhsIHR0I	törtrésszé
 HhgbJAgVFQcR	törvénnyel
 HhgbJAgVFQg	törvénnyé
-HhgbJR0dAhM	törzsszám
-HhgbJR0dBxsj	törzsszerű
 HhgbJiYHEQ	törzzsel
 HhgbJiYI	törzzsé
 HhkLCwcR	tőggyel
@@ -17747,8 +17722,6 @@ JAERARMHFRUN	valamennyi
 JAEbARQLCwER	varanggyal
 JAEbARQLCwI	varanggyá
 JAEbAgYNBQUC	varádiccsá
-JAEbAiUdHQcT	varázsszem
-JAEbAiUdHRc	varázsszó
 JAEbAiYmARE	varázzsal
 JAEbAiYmAg	varázzsá
 JAEbEBYFBQER	varkoccsal
@@ -166388,8 +166361,6 @@ AwcEGR4ZEQ	becőtől
 AwcEGSIR	becőül
 AwcEGSQHEQ	becővel
 AwcEGSQI	becővé
-AwcEHB0X	becsszó
-AwcEHB0XGwE	becsszóra
 AwcEIAQEFhE	becuccol
 AwcEIAQEFhEUDQ	becuccolni
 AwcEIAQEFhEWEA	becuccolok
@@ -167015,6 +166986,8 @@ AwcFGQYiERk	becsődülő
 AwcFGQYiER4	becsődült
 AwcFGwc	becsre
 AwcFGxkR	becsről
+AwcFHRc	becsszó
+AwcFHRcbAQ	becsszóra
 AwcFHgcRBxQ	becstelen
 AwcFHgcRBxQe	becstelent
 AwcFHhkR	becstől
@@ -200126,12 +200099,12 @@ AwgeBxEiFBAbBw	bételünkre
 AwgeBxEiFBAiEQ	bételünkül
 AwgeBx0	bétesz
 AwgkIhE	bévül
-AwglHB0OFCM	bézsszínű
 AwglJgcR	bézzsel
 Awgm	bézs
 AwgmAwcU	bézsben
 AwgmBxA	bézsek
 AwgmBxw	bézses
+AwgmHQ4UIw	bézsszínű
 AwgmHg	bézst
 Aw0BFBAX	biankó
 Aw0BFBAXAwE	biankóba
@@ -292524,9 +292497,6 @@ BA0aBxEkBw	cipelve
 BA0aBxEkCBQ	cipelvén
 BA0aCBwdBxE	cipésszel
 BA0aCBwdCA	cipésszé
-BA0aCBwmCAo	cipészség
-BA0aCBwmCAoH	cipészsége
-BA0aCBwmCAoI	cipészségé
 BA0aCB0	cipész
 BA0aCB0CGw	cipészár
 BA0aCB0CGwEQ	cipészárak
@@ -292595,6 +292565,9 @@ BA0aCB0UBxA	cipésznek
 BA0aCB0UCBE	cipésznél
 BA0aCB0bBw	cipészre
 BA0aCB0bGRE	cipészről
+BA0aCB0cCAo	cipészség
+BA0aCB0cCAoH	cipészsége
+BA0aCB0cCAoI	cipészségé
 BA0aCB0e	cipészt
 BA0aCB0eGRE	cipésztől
 BA0aCB0iEA	cipészük
@@ -314490,7 +314463,6 @@ BQcDGyIUEBsH	csebrünkre
 BQcDGyIUECIR	csebrünkül
 BQcEBQcR	cseccsel
 BQcEBQg	cseccsé
-BQcEHB0WGhc	csecsszopó
 BQcF	csecs
 BQcFAwc	csecsbe
 BQcFAwcU	csecsben
@@ -314659,6 +314631,7 @@ BQcFFAcQ	csecsnek
 BQcFFAgR	csecsnél
 BQcFGwc	csecsre
 BQcFGxkR	csecsről
+BQcFHRYaFw	csecsszopó
 BQcFHhkR	csecstől
 BQcFIhA	csecsük
 BQcFIhADBw	csecsükbe
@@ -344237,7 +344210,6 @@ BSAkARweFxE	csuvastól
 BSAkARwgEQ	csuvasul
 BSEEBQER	csúccsal
 BSEEBQI	csúccsá
-BSEEHB0HGyQ	csúcsszerv
 BSEF	csúcs
 BSEFAQ	csúcsa
 BSEFAQ0	csúcsai
@@ -344456,6 +344428,7 @@ BSEFGhYUHiE	csúcspontú
 BSEFGwE	csúcsra
 BSEFGxcR	csúcsról
 BSEFGyIL	csúcsrügy
+BSEFHQcbJA	csúcsszerv
 BSEFHgEbHhc	csúcstartó
 BSEFHhcR	csúcstól
 BSEFIBA	csúcsuk
@@ -372713,9 +372686,6 @@ Bg0DBxQlFhE	dibenzol
 Bg0EBQcR	diccsel
 Bg0EBQg	diccsé
 Bg0EDBYeFxMNAQ	dichotómia
-Bg0EHB0WEw8	dicsszomj
-Bg0EHB0WEw8B	dicsszomja
-Bg0EHB0WEw8I	dicsszomjé
 Bg0F	dics
 Bg0FAwc	dicsbe
 Bg0FAwcU	dicsben
@@ -373191,6 +373161,9 @@ Bg0FGSQHEQ	dicsővel
 Bg0FGSQI	dicsővé
 Bg0FGwc	dicsre
 Bg0FGxkR	dicsről
+Bg0FHRYTDw	dicsszomj
+Bg0FHRYTDwE	dicsszomja
+Bg0FHRYTDwg	dicsszomjé
 Bg0FHgcRBxQ	dicstelen
 Bg0FHgcRBxQe	dicstelent
 Bg0FHhkR	dicstől
@@ -422013,7 +421986,6 @@ BwoIGyEeIBE	egérútul
 BwoIGyIR	egérül
 BwoIHB0HEQ	egésszel
 BwoIHB0I	egésszé
-BwoIHCYIChkb	egészségőr
 BwoIHQ	egész
 BwoIHQMH	egészbe
 BwoIHQMHFA	egészben
@@ -422137,6 +422109,7 @@ BwoIHRwICg0	egészségi
 BwoIHRwICg0K	egészségig
 BwoIHRwICg0U	egészségin
 BwoIHRwICg0e	egészségit
+BwoIHRwIChkb	egészségőr
 BwoIHRwIChsH	egészségre
 BwoIHRwICiIQ	egészségük
 BwoIHRwICiIR	egészségül
@@ -698826,7 +698799,6 @@ ChgbAyIRIhQQ	görbülünk
 ChgbAyIRJAc	görbülve
 ChgbBAUHEQ	görccsel
 ChgbBAUI	görccsé
-ChgbBBwdBxsj	görcsszerű
 ChgbBQ	görcs
 ChgbBQMH	görcsbe
 ChgbBQMHFA	görcsben
@@ -699058,6 +699030,7 @@ ChgbBRge	görcsöt
 ChgbBRgeGBA	görcsötök
 ChgbBRsH	görcsre
 ChgbBRsZEQ	görcsről
+ChgbBR0HGyM	görcsszerű
 ChgbBR4HEQcU	görcstelen
 ChgbBR4ZEQ	görcstől
 ChgbBSIQ	görcsük
@@ -1122146,9 +1122119,6 @@ ECARAhQcHhcR	kulánstól
 ECARAhQcIBE	kulánsul
 ECARBAUBEQ	kulccsal
 ECARBAUC	kulccsá
-ECARBBwdAhM	kulcsszám
-ECARBBwdBxsj	kulcsszerű
-ECARBBwdFw	kulcsszó
 ECARBQ	kulcs
 ECARBQE	kulcsa
 ECARBQEN	kulcsai
@@ -1122470,6 +1122440,9 @@ ECARBRYeFhA	kulcsotok
 ECARBRoWFB4	kulcspont
 ECARBRsB	kulcsra
 ECARBRsXEQ	kulcsról
+ECARBR0CEw	kulcsszám
+ECARBR0HGyM	kulcsszerű
+ECARBR0X	kulcsszó
 ECARBR4BGx4X	kulcstartó
 ECARBR4CAxEB	kulcstábla
 ECARBR4XEQ	kulcstól
@@ -1494333,7 +1494306,6 @@ GgEPJQIUHAIKAQ	pajzánsága
 GgEPJQIUHg	pajzánt
 GgEPJQIUHhcR	pajzántól
 GgEPJQIUIBE	pajzánul
-GgEPJRwdBxsj	pajzsszerű
 GgEPJSYBEQ	pajzzsal
 GgEPJSYC	pajzzsá
 GgEPJg	pajzs
@@ -1494535,6 +1494507,7 @@ GgEPJhYe	pajzsot
 GgEPJhYeFhA	pajzsotok
 GgEPJhsB	pajzsra
 GgEPJhsXEQ	pajzsról
+GgEPJh0HGyM	pajzsszerű
 GgEPJh4HHiM	pajzstetű
 GgEPJh4HHiMG	pajzstetűd
 GgEPJh4HHiMI	pajzstetűé
@@ -1505046,7 +1505019,6 @@ GgEbARMIHgcbHg	paramétert
 GgEbARMIHgcbIw	paraméterű
 GgEbARQEBQER	paranccsal
 GgEbARQEBQI	paranccsá
-GgEbARQEHB0X	parancsszó
 GgEbARQF	parancs
 GgEbARQFAQ	parancsa
 GgEbARQFAQ0	parancsai
@@ -1505091,6 +1505063,7 @@ GgEbARQFFhQ	parancson
 GgEbARQFFh4	parancsot
 GgEbARQFGwE	parancsra
 GgEbARQFGxcR	parancsról
+GgEbARQFHRc	parancsszó
 GgEbARQFHhcR	parancstól
 GgEbARQFIBA	parancsuk
 GgEbARQFIBE	parancsul
@@ -1626510,12 +1626483,6 @@ GwIEGhYUHw	rácponty
 GwIEGhYUHxYe	rácpontyot
 GwIEGwE	rácra
 GwIEGxcR	rácról
-GwIEHB0HGyM	rácsszerű
-GwIEHB0HGyMG	rácsszerűd
-GwIEHB0HGyMQ	rácsszerűk
-GwIEHB0HGyMT	rácsszerűm
-GwIEHB0HGyMU	rácsszerűn
-GwIEHB0HGyMe	rácsszerűt
 GwIEHhcR	ráctól
 GwIEIBA	rácuk
 GwIEIBABHg	rácukat
@@ -1627008,6 +1626975,12 @@ GwIFGBsYCg	rácsörög
 GwIFGBsYChQN	rácsörögni
 GwIFGwE	rácsra
 GwIFGxcR	rácsról
+GwIFHQcbIw	rácsszerű
+GwIFHQcbIwY	rácsszerűd
+GwIFHQcbIxA	rácsszerűk
+GwIFHQcbIxM	rácsszerűm
+GwIFHQcbIxQ	rácsszerűn
+GwIFHQcbIx4	rácsszerűt
 GwIFHhcR	rácstól
 GwIFIBA	rácsuk
 GwIFIBABHg	rácsukat
@@ -1672439,7 +1672412,6 @@ Gw0lFxMCHhcR	rizómától
 Gw0lFxMCIBE	rizómául
 Gw0lFxMCJAER	rizómával
 Gw0lFxMCJAI	rizómává
-Gw0lHB0BERMB	rizsszalma
 Gw0lJgcR	rizzsel
 Gw0lJgg	rizzsé
 Gw0m	rizs
@@ -1673169,6 +1673141,7 @@ Gw0mGhYbIBQQ	rizsporunk
 Gw0mGiAGDRQK	rizspuding
 Gw0mGwc	rizsre
 Gw0mGxkR	rizsről
+Gw0mHQEREwE	rizsszalma
 Gw0mHg	rizst
 Gw0mHhkR	rizstől
 Gw0mIhA	rizsük
@@ -1681467,7 +1681440,6 @@ GxYTJAIbFhw	romváros
 GxYTJAIbFhwWEA	romvárosok
 GxYUBAUBEQ	ronccsal
 GxYUBAUC	ronccsá
-GxYUBBwdBxsj	roncsszerű
 GxYUBQ	roncs
 GxYUBQE	roncsa
 GxYUBQEN	roncsai
@@ -1681678,6 +1681650,7 @@ GxYUBRYlFw	roncsozó
 GxYUBRYlFwY	roncsozód
 GxYUBRsB	roncsra
 GxYUBRsXEQ	roncsról
+GxYUBR0HGyM	roncsszerű
 GxYUBR4HEQca	roncstelep
 GxYUBR4XEQ	roncstól
 GxYUBSAQ	roncsuk
@@ -1768572,6 +1768545,7 @@ HBoNBAQUBxA	spiccnek
 HBoNBAQUCBE	spiccnél
 HBoNBAQbBw	spiccre
 HBoNBAQbGRE	spiccről
+HBoNBAQdBxsj	spiccszerű
 HBoNBAQeGRE	spicctől
 HBoNBAQiEA	spiccük
 HBoNBAQiEAMH	spiccükbe
@@ -1768599,7 +1768573,6 @@ HBoNBAQiFBAQCA	spiccünkké
 HBoNBAQiFBAYFA	spiccünkön
 HBoNBAQiFBAbBw	spiccünkre
 HBoNBAQiFBAiEQ	spiccünkül
-HBoNBAUlBxsj	spiccszerű
 HBoNBBEN	spicli
 HBoNBBENAwc	spiclibe
 HBoNBBENAwcU	spicliben
@@ -1793815,16 +1793788,6 @@ HCQgFAogFBAQAg	svungunkká
 HCQgFAogFBAWFA	svungunkon
 HCQgFAogFBAbAQ	svungunkra
 HCQgFAogFBAgEQ	svungunkul
-HCUHEwMHHA0HHg	szembesiet
-HCUHEwMHHCIR	szembesül
-HCUHEwMHHCIe	szembesüt
-HCUHEwMHHCIeGQ	szembesütő
-HCUIHhwNBx4UDQ	szétsietni
-HCUIHhwOGx4B	szétsírta
-HCUIHhwWBhYbHg	szétsodort
-HCUIHhwiERQH	szétsülne
-HCUIHhwiER4	szétsült
-HCUIHhwiHggc	szétsütés
 HQED	szab
 HQEDAQY	szabad
 HQEDAQYBAwM	szabadabb
@@ -1811132,20 +1811095,6 @@ HQIbJAgGGSIR	szárvédőül
 HQIbJAgGGSQI	szárvédővé
 HQIcHQER	szásszal
 HQIcHQI	szásszá
-HQIcJgIKAQ	szászsága
-HQIcJgIKAhQ	szászságán
-HQIcJgIKAh4	szászságát
-HQIcJgIKAwE	szászságba
-HQIcJgIKCgI	szászsággá
-HQIcJgIKDQo	szászságig
-HQIcJgIKFgY	szászságod
-HQIcJgIKFhA	szászságok
-HQIcJgIKFhM	szászságom
-HQIcJgIKFhQ	szászságon
-HQIcJgIKFh4	szászságot
-HQIcJgIKGwE	szászságra
-HQIcJgIKIBA	szászságuk
-HQIcJgIKIBE	szászságul
 HQId	szász
 HQIdAwE	szászba
 HQIdAwEU	szászban
@@ -1811178,6 +1811127,20 @@ HQIdFhQ	szászon
 HQIdGwE	szászra
 HQIdGxcR	szászról
 HQIdHAIK	szászság
+HQIdHAIKAQ	szászsága
+HQIdHAIKAhQ	szászságán
+HQIdHAIKAh4	szászságát
+HQIdHAIKAwE	szászságba
+HQIdHAIKCgI	szászsággá
+HQIdHAIKDQo	szászságig
+HQIdHAIKFgY	szászságod
+HQIdHAIKFhA	szászságok
+HQIdHAIKFhM	szászságom
+HQIdHAIKFhQ	szászságon
+HQIdHAIKFh4	szászságot
+HQIdHAIKGwE	szászságra
+HQIdHAIKIBA	szászságuk
+HQIdHAIKIBE	szászságul
 HQIdHg	szászt
 HQIdHhcR	szásztól
 HQIdIBE	szászul
@@ -1817576,13 +1817539,17 @@ HQcTAwcUDRQQ	szembenink
 HQcTAwcUDR4	szembenit
 HQcTAwcYER4Z	szembeöltő
 HQcTAwcYHhEZ	szembeötlő
+HQcTAwccDQce	szembesiet
 HQcTAwccDh4	szembesít
 HQcTAwccDh4N	szembesíti
 HQcTAwccDh4Z	szembesítő
 HQcTAwccDh4c	szembesíts
+HQcTAwccIhE	szembesül
 HQcTAwccIhEP	szembesülj
 HQcTAwccIhEZ	szembesülő
 HQcTAwccIhEe	szembesült
+HQcTAwccIh4	szembesüt
+HQcTAwccIh4Z	szembesütő
 HQcTAwcdCBE	szembeszél
 HQcTAwceBx4e	szembetett
 HQcTAwceIxQZ	szembetűnő
@@ -1830033,6 +1830000,12 @@ HQgeGyEKHgET	szétrúgtam
 HQgeGyEKHgIQ	szétrúgták
 HQgeGyEKHiAQ	szétrúgtuk
 HQgeGyEKJAE	szétrúgva
+HQgeHA0HHhQN	szétsietni
+HQgeHA4bHgE	szétsírta
+HQgeHBYGFhse	szétsodort
+HQgeHCIRFAc	szétsülne
+HQgeHCIRHg	szétsült
+HQgeHCIeCBw	szétsütés
 HQgeHQEDDwE	szétszabja
 HQgeHQEQAQY	szétszakad
 HQgeHQEQDh4	szétszakít
@@ -1974606,8 +1974579,6 @@ HhgbJAgVIxsH	törvényűre
 HhgbJAgVIx4	törvényűt
 HhgbJAgVIyIR	törvényűül
 HhgbJAgVIyQI	törvényűvé
-HhgbJRwdAhM	törzsszám
-HhgbJRwdBxsj	törzsszerű
 HhgbJSYHEQ	törzzsel
 HhgbJSYI	törzzsé
 HhgbJg	törzs
@@ -1974957,6 +1974928,8 @@ HhgbJhgQIyQI	törzsökűvé
 HhgbJhgU	törzsön
 HhgbJhsH	törzsre
 HhgbJhsZEQ	törzsről
+HhgbJh0CEw	törzsszám
+HhgbJh0HGyM	törzsszerű
 HhgbJh4BCg	törzstag
 HhgbJh4BChYQ	törzstagok
 HhgbJh4NHR4	törzstiszt
@@ -2069435,8 +2069408,6 @@ JAEbAh4XEQ	varától
 JAEbAiAR	varául
 JAEbAiQBEQ	varával
 JAEbAiQC	varává
-JAEbAiUcHQcT	varázsszem
-JAEbAiUcHRc	varázsszó
 JAEbAiUmARE	varázzsal
 JAEbAiUmAg	varázzsá
 JAEbAiY	varázs
@@ -2069603,7 +2069574,9 @@ JAEbAiYWHCAR	varázsosul
 JAEbAiYWHhYQ	varázsotok
 JAEbAiYbAQ	varázsra
 JAEbAiYbFxE	varázsról
+JAEbAiYdBxM	varázsszem
 JAEbAiYdBxs	varázsszer
+JAEbAiYdFw	varázsszó
 JAEbAiYe	varázst
 JAEbAiYeFxE	varázstól
 JAEbAiYgEA	varázsuk

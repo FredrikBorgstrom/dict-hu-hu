@@ -1,3 +1,4 @@
+import base64
 import gzip
 import tempfile
 import unittest
@@ -6,11 +7,13 @@ from pathlib import Path
 from generate_classic_tile_lexicon import (
     BoundaryIndex,
     BoundaryUnrepresentableError,
+    PLAYABLE_TOKENS,
     TOKEN_ID,
     artifact_value,
     boundaries_for_surface,
     enumerate_candidates,
     generate,
+    lemma_evidence,
     load_ispell_boundary_index,
     load_overrides,
     load_supplemental_boundary_index,
@@ -119,6 +122,46 @@ class ClassicTileLexiconTest(unittest.TestCase):
         self.assertNotIn("nylon", rows)
         self.assertNotIn("zloty", rows)
 
+    def test_generated_artifacts_keep_whole_digraphs_at_reported_seams(self):
+        # Reported 2026-11-30 by the dictionary-proposal auto-apply validation.
+        expected = {
+            "kulcsszó": "k|u|l|cs|sz|ó",
+            "parancsszó": "p|a|r|a|n|cs|sz|ó",
+            "varázsszó": "v|a|r|á|zs|sz|ó",
+            "rizsszalma": "r|i|zs|sz|a|l|m|a",
+            "törzsszám": "t|ö|r|zs|sz|á|m",
+            "szétsült": "sz|é|t|s|ü|l|t",
+            "szétsírta": "sz|é|t|s|í|r|t|a",
+            "szembesül": "sz|e|m|b|e|s|ü|l",
+            "szászság": "sz|á|sz|s|á|g",
+            "szászsága": "sz|á|sz|s|á|g|a",
+            "cipészség": "c|i|p|é|sz|s|é|g",
+            "egészségőr": "e|g|é|sz|s|é|g|ő|r",
+            "spiccszerű": "s|p|i|c|c|sz|e|r|ű",
+        }
+        with gzip.open(
+            ROOT / "output/hungarian_hu_hu_ispell_classic_tiles.source.tsv.gz", "rt", encoding="utf-8",
+        ) as source:
+            rows = dict(
+                line.rstrip("\n").split("\t", 1) for line in source
+                if not line.startswith("#") and line.split("\t", 1)[0] in expected
+            )
+        self.assertEqual(rows, expected)
+        wanted = {
+            "kulcsszó": {"K U L CS SZ Ó", "K U L CS S Z Ó", "K U L C S SZ Ó", "K U L C S S Z Ó"},
+            "szétsült": {"SZ É T S Ü L T", "S Z É T S Ü L T"},
+            "szászsága": {"SZ Á SZ S Á G A", "SZ Á S Z S Á G A", "S Z Á SZ S Á G A", "S Z Á S Z S Á G A"},
+        }
+        mixed_tokens = (*(token.upper() for token in PLAYABLE_TOKENS), "X", "Y")
+        found: dict[str, set[str]] = {surface: set() for surface in wanted}
+        with (ROOT / "output/hungarian_hu_hu_ispell_mixed_tiles.tsv").open(encoding="utf-8") as source:
+            for line in source:
+                key, _, surface = line.rstrip("\n").partition("\t")
+                if surface in found:
+                    raw = base64.urlsafe_b64decode(key + "=" * (-len(key) % 4))
+                    found[surface].add(" ".join(mixed_tokens[index - 1] for index in raw))
+        self.assertEqual(found, wanted)
+
     def test_all_applicable_csi_sza_annotations_are_enforced(self):
         standard_words = set(
             (ROOT / "output" / "hungarian_hu_hu_ispell.txt")
@@ -211,6 +254,128 @@ class ClassicTileLexiconTest(unittest.TestCase):
                 self.assertEqual(candidate.comparison_tokens, tuple(legacy.split("|")))
                 self.assertEqual("".join(candidate.tokens), surface)
                 self.assertEqual(len(candidate.key), len(candidate.legacy_key))
+
+    def test_two_digraphs_at_a_seam_are_not_a_shortened_double(self):
+        # cs+sz, zs+sz: reading c+ssz or z+ssz would need a long SZ after a
+        # consonant that itself completes a digraph. Reported 2026-11-30.
+        cases = {
+            "kulcsszó": "k|u|l|cs|sz|ó",
+            "parancsszó": "p|a|r|a|n|cs|sz|ó",
+            "becsszó": "b|e|cs|sz|ó",
+            "varázsszó": "v|a|r|á|zs|sz|ó",
+            "rizsszalma": "r|i|zs|sz|a|l|m|a",
+            "törzsszám": "t|ö|r|zs|sz|á|m",
+        }
+        for surface, physical in cases.items():
+            with self.subTest(surface=surface):
+                candidates = enumerate_candidates(surface)
+                self.assertFalse(any(candidate.shortened for candidate in candidates))
+                candidate, _ = select_candidate(surface, candidates, {}, {})
+                self.assertEqual(candidate.tokens, tuple(physical.split("|")))
+                # No K U L C SZ SZ Ó compatibility alias either.
+                self.assertEqual(candidate.key, candidate.legacy_key)
+        # A real shortened double before the seam is still one.
+        candidate, _ = select_candidate("puccsszerű", enumerate_candidates("puccsszerű"), {}, {})
+        self.assertEqual(candidate.tokens, ("p", "u", "c", "cs", "sz", "e", "r", "ű"))
+        self.assertEqual(candidate.shortened, ("cs",))
+
+    def test_lemma_evidence_stops_where_the_spellings_diverge(self):
+        sul = select_candidate("sül", enumerate_candidates("sül"), {}, {})[0]
+        self.assertEqual(lemma_evidence("szétsült", "sül", sul), ())
+        szasz = select_candidate("szász", enumerate_candidates("szász"), {}, {})[0]
+        self.assertEqual(lemma_evidence("szászság", "szász", szasz), ("sz", "á", "sz"))
+        bokor = select_candidate("bokor", enumerate_candidates("bokor"), {}, {})[0]
+        self.assertEqual(lemma_evidence("bokrot", "bokor", bokor), ("b", "o"))
+        # Preverb + verb: the verb's first S says nothing about szét/szembe.
+        cases = {
+            "szétsült": ("sül",),
+            "szétsírta": ("sír",),
+            "szembesül": ("szembesül", "sül"),
+        }
+        for surface, surface_lemmas in cases.items():
+            with self.subTest(surface=surface):
+                candidate, _ = select_candidate(
+                    surface, enumerate_candidates(surface), {}, {surface: surface_lemmas},
+                )
+                self.assertEqual(candidate.tokens[0], "sz")
+
+    def test_lemma_tiles_follow_the_lemmas_own_morphology(self):
+        # szászság takes SZ S from szász; its forms must not fall back to
+        # the byte-order S ZS reading of szászság.
+        lemmas = {
+            "szászsága": ("szász", "szászság"),
+            "szászság": ("szász", "szászság"),
+            "szász": ("szász",),
+        }
+        for surface in ("szászság", "szászsága"):
+            with self.subTest(surface=surface):
+                candidate, reason = select_candidate(
+                    surface, enumerate_candidates(surface), {}, lemmas,
+                )
+                self.assertEqual(candidate.tokens[:4], ("sz", "á", "sz", "s"))
+                self.assertEqual(reason, "morphology")
+
+    def test_reviewed_prefix_words_break_remaining_ties(self):
+        lemmas = {"cipészség": ("cipészség",), "egészségőr": ("egészségőr",),
+                  "egészség": ("egész", "egészség")}
+        vocabulary = frozenset({"cipész", "cipészség", "egész", "egészség", "egészségőr"})
+        cases = {
+            "cipészség": "c|i|p|é|sz|s|é|g",
+            "egészségőr": "e|g|é|sz|s|é|g|ő|r",
+        }
+        for surface, physical in cases.items():
+            with self.subTest(surface=surface):
+                candidate, reason = select_candidate(
+                    surface, enumerate_candidates(surface), {}, lemmas, vocabulary=vocabulary,
+                )
+                self.assertEqual(candidate.tokens, tuple(physical.split("|")))
+                self.assertEqual(reason, "prefixWord")
+                # Without reviewed prefix words only byte order is left.
+                fallback, reason = select_candidate(surface, enumerate_candidates(surface), {}, lemmas)
+                self.assertNotEqual(fallback.tokens, candidate.tokens)
+                self.assertEqual(reason, "orthography")
+        # Fewer tiles still wins over a prefix word: lucskát keeps CS.
+        candidate, _ = select_candidate(
+            "lucskát", enumerate_candidates("lucskát"), {}, {}, vocabulary=frozenset({"luc"}),
+        )
+        self.assertEqual(candidate.tokens, ("l", "u", "cs", "k", "á", "t"))
+
+    def test_stem_tile_breaks_outrank_shortened_doubles(self):
+        lemmas = {
+            "spiccszerű": ("spicc",),
+            "spiccszerűbb": ("spiccszerű",),
+            "késszerű": ("kés",),
+            "rosszság": ("rossz",),
+        }
+        expected = {
+            "spiccszerű": ("s|p|i|c|c|sz|e|r|ű", None),
+            "spiccszerűbb": ("s|p|i|c|c|sz|e|r|ű|b|b", None),
+            # Same physical tiles either way: the compatibility alias stays.
+            "késszerű": ("k|é|s|sz|e|r|ű", "k|é|sz|sz|e|r|ű"),
+            "rosszság": ("r|o|s|sz|s|á|g", "r|o|sz|sz|s|á|g"),
+        }
+        for surface, (physical, legacy) in expected.items():
+            with self.subTest(surface=surface):
+                candidate, _ = select_candidate(surface, enumerate_candidates(surface), {}, lemmas)
+                self.assertEqual(candidate.tokens, tuple(physical.split("|")))
+                self.assertEqual(candidate.comparison_tokens, tuple((legacy or physical).split("|")))
+
+    def test_generate_uses_reviewed_words_as_prefix_evidence(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            words = root / "words.txt"
+            words.write_text("cipész\ncipészség\nkulcsszó\n", encoding="utf-8")
+            audit = generate(
+                words, root / "runtime.tsv", root / "source.tsv.gz", root / "audit.json",
+                root / "excluded.tsv.gz", ROOT / "classic_tile_segmentation_overrides.tsv",
+                root / "missing-lemmas",
+            )
+            with gzip.open(root / "source.tsv.gz", "rt", encoding="utf-8") as source:
+                rows = source.read()
+            self.assertIn("cipészség\tc|i|p|é|sz|s|é|g\n", rows)
+            self.assertIn("kulcsszó\tk|u|l|cs|sz|ó\n", rows)
+            self.assertEqual(audit["resolutionCounts"].get("prefixWord"), 1)
+            self.assertEqual(audit["output"]["compatibilityAliases"], 0)
 
     def test_full_doubling_and_real_boundaries_do_not_gain_shortened_aliases(self):
         for surface in ("díszszemle", "jegygyűrű", "ősszülő"):

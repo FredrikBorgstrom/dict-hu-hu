@@ -27,7 +27,7 @@ from process_words import parse_aff, parse_dictionary_line
 
 
 SCHEMA_VERSION = 1
-GENERATOR_VERSION = "1.3.0"
+GENERATOR_VERSION = "1.4.0"
 PLAYABLE_TOKENS = (
     "a", "á", "b", "c", "cs", "d", "e", "é", "f", "g", "gy", "h",
     "i", "í", "j", "k", "l", "ly", "m", "n", "ny", "o", "ó", "ö",
@@ -217,6 +217,12 @@ def enumerate_candidates(surface: str, playable_tokens: tuple[str, ...] = PLAYAB
         results: set[Candidate] = set()
         for spelling, token in SHORTENED_DOUBLING.items():
             if token not in inventory or token[0] not in inventory:
+                continue
+            # A shortened double is one long consonant. When its first letter
+            # completes a digraph with the letter before it (c+ssz, z+ssz,
+            # s+zzs), the letters are two whole digraphs at a seam instead:
+            # kulcs|szó is CS SZ, varázs|szó is ZS SZ, never C S SZ / Z S SZ.
+            if offset and surface[offset - 1] + spelling[0] in inventory:
                 continue
             if surface.startswith(spelling, offset):
                 for suffix in visit(offset + len(spelling)):
@@ -432,6 +438,154 @@ def common_prefix_length(left: tuple[str, ...], right: tuple[str, ...]) -> int:
     return length
 
 
+def common_character_prefix_length(left: str, right: str) -> int:
+    length = 0
+    for left_character, right_character in zip(left, right):
+        if left_character != right_character:
+            break
+        length += 1
+    return length
+
+
+def tile_ends(tokens: tuple[str, ...]) -> set[int]:
+    """Character offsets where the physical tiles end."""
+    ends: set[int] = set()
+    offset = 0
+    for token in tokens:
+        offset += len(token)
+        ends.add(offset)
+    return ends
+
+
+def tile_interiors(tokens: tuple[str, ...]) -> set[int]:
+    """Character offsets strictly inside a physical tile."""
+    interiors: set[int] = set()
+    offset = 0
+    for token in tokens:
+        interiors.update(range(offset + 1, offset + len(token)))
+        offset += len(token)
+    return interiors
+
+
+def lemma_evidence(surface: str, lemma: str, lemma_candidate: Candidate) -> tuple[str, ...]:
+    """Return the lemma tiles that are evidence for ``surface``.
+
+    A lemma that is a prefix of the surface (szász in szászsága) is evidence
+    for all of its tiles. Otherwise only tiles that end before the spellings
+    diverge count: the tile at the divergence was decided by a letter the
+    surface does not have. The preverb verb sül shares only the letter s with
+    szétsült, so it says nothing about whether that s starts SZ.
+    """
+    shared = common_character_prefix_length(surface, lemma)
+    if shared == len(lemma):
+        return lemma_candidate.comparison_tokens
+    count = 0
+    end = 0
+    # Physical and comparison tokens correspond one to one (S SZ ~ SZ SZ).
+    for token in lemma_candidate.tokens:
+        end += len(token)
+        if end >= shared:
+            break
+        count += 1
+    return lemma_candidate.comparison_tokens[:count]
+
+
+def _orthographic_selection(
+    surface: str,
+    lemma: str,
+    lemma_candidates: list[Candidate],
+    overrides: dict[str, tuple[str, ...]],
+    lemmas: dict[str, tuple[str, ...]],
+    boundary_index: BoundaryIndex,
+    require_unambiguous: bool,
+) -> Candidate:
+    """The pre-1.4 lemma tokenization, without the lemma's own morphology."""
+    lemma_boundaries = boundaries_for_surface(lemma, lemmas, boundary_index)
+    boundary_safe_lemma_candidates = [
+        candidate
+        for candidate in lemma_candidates
+        if candidate.boundary_crossings.isdisjoint(lemma_boundaries)
+    ]
+    if require_unambiguous:
+        if not boundary_safe_lemma_candidates:
+            raise BoundaryUnrepresentableError(f"Unresolved lemma boundaries for {lemma!r} in {surface!r}")
+        if lemma in overrides:
+            boundary_safe_lemma_candidates = [
+                candidate for candidate in boundary_safe_lemma_candidates
+                if candidate.tokens == overrides[lemma]
+            ]
+            if not boundary_safe_lemma_candidates:
+                raise ValueError(f"Lemma override crosses a source boundary: {lemma!r}")
+        best_lemma_rank = min((-len(candidate.shortened), len(candidate.tokens))
+                              for candidate in boundary_safe_lemma_candidates)
+        lemma_spellings = {candidate.tokens for candidate in boundary_safe_lemma_candidates
+                           if (-len(candidate.shortened), len(candidate.tokens)) == best_lemma_rank}
+        if len(lemma_spellings) > 1:
+            raise AmbiguousSegmentationError(f"Unresolved lemma segmentation for {lemma!r} in {surface!r}")
+    return min(
+        boundary_safe_lemma_candidates or lemma_candidates,
+        key=lambda candidate: (
+            -len(candidate.shortened),
+            len(candidate.tokens),
+            candidate.legacy_key,
+        ),
+    )
+
+
+def _evidence_selection(
+    surface: str,
+    lemma: str,
+    overrides: dict[str, tuple[str, ...]],
+    lemmas: dict[str, tuple[str, ...]],
+    boundary_index: BoundaryIndex,
+    playable_tokens: tuple[str, ...],
+    require_unambiguous: bool,
+    vocabulary: frozenset[str] | None,
+    cache: dict[object, Candidate | None],
+) -> Candidate | None:
+    """Tiles of a lemma or prefix word, chosen exactly as for its own row.
+
+    Only strictly shorter words recurse, so lemma cycles cannot occur and a
+    word's result never depends on which surface asked for it. Longer lemmas
+    (stem alternations such as vesz/vett) keep the orthographic tokenization.
+    """
+    key = (lemma, len(surface) > len(lemma), playable_tokens, require_unambiguous)
+    if key in cache:
+        return cache[key]
+    lemma_candidates = enumerate_candidates(lemma, playable_tokens)
+    selected: Candidate | None = None
+    if lemma_candidates and len(lemma) < len(surface):
+        try:
+            selected, _ = select_candidate(
+                lemma, lemma_candidates, overrides, lemmas, boundary_index,
+                playable_tokens=playable_tokens, require_unambiguous=require_unambiguous,
+                vocabulary=vocabulary, cache=cache,
+            )
+        except AmbiguousSegmentationError as error:
+            raise AmbiguousSegmentationError(
+                f"Unresolved lemma segmentation for {lemma!r} in {surface!r}: {error}"
+            ) from None
+        except BoundaryUnrepresentableError:
+            if require_unambiguous:
+                raise BoundaryUnrepresentableError(
+                    f"Unresolved lemma boundaries for {lemma!r} in {surface!r}"
+                ) from None
+        if (
+            selected is not None and require_unambiguous
+            and not selected.boundary_crossings.isdisjoint(
+                boundaries_for_surface(lemma, lemmas, boundary_index)
+            )
+        ):
+            raise ValueError(f"Lemma override crosses a source boundary: {lemma!r}")
+    if lemma_candidates and selected is None:
+        selected = _orthographic_selection(
+            surface, lemma, lemma_candidates, overrides, lemmas, boundary_index,
+            require_unambiguous,
+        )
+    cache[key] = selected
+    return selected
+
+
 def select_candidate(
     surface: str,
     candidates: list[Candidate],
@@ -441,7 +595,19 @@ def select_candidate(
     *,
     playable_tokens: tuple[str, ...] = PLAYABLE_TOKENS,
     require_unambiguous: bool = False,
+    vocabulary: frozenset[str] | None = None,
+    cache: dict[object, Candidate | None] | None = None,
 ) -> tuple[Candidate, str]:
+    """Choose one physical tile sequence for ``surface``.
+
+    Ranking: no physical tile across a tile boundary of a lemma the surface
+    starts with (spicc|szerű is C C SZ, not C CS Z), then shortened doubles,
+    then agreement with the tiles of the surface's lemmas, then fewest tiles. Remaining ties between different
+    spellings are broken by the tiles of reviewed words the surface starts
+    with (``vocabulary``; cipész in cipészség), and only then by byte order.
+    ``cache`` memoizes lemma and prefix-word selections for one run; it must
+    not be shared between runs with different overrides, lemmas or boundaries.
+    """
     if not candidates or any(candidate.playable_tokens != playable_tokens for candidate in candidates):
         raise ValueError(f"Missing candidates or inconsistent tile inventory for {surface!r}")
     override = overrides.get(surface)
@@ -452,6 +618,7 @@ def select_candidate(
         ), "override"
 
     boundary_index = boundary_index or BoundaryIndex({})
+    cache = {} if cache is None else cache
     required_boundaries = boundaries_for_surface(
         surface,
         lemmas,
@@ -469,65 +636,72 @@ def select_candidate(
         )
     candidates = boundary_candidates or candidates
 
+    def evidence(word: str) -> Candidate | None:
+        return _evidence_selection(
+            surface, word, overrides, lemmas, boundary_index, playable_tokens,
+            require_unambiguous, vocabulary, cache,
+        )
+
     lemma_tokenizations: list[tuple[str, ...]] = []
+    # A word that starts with its whole lemma keeps the lemma's tile breaks,
+    # including the one at the lemma's end. This outranks the shortened-double
+    # reading, which would otherwise merge across the seam (spicc|szerű).
+    stem_tile_ends: set[int] = set()
     for lemma in lemmas.get(surface, ()):
         if lemma == surface:
             continue
-        lemma_candidates = enumerate_candidates(lemma, playable_tokens)
-        if lemma_candidates:
-            lemma_boundaries = boundaries_for_surface(
-                lemma,
-                lemmas,
-                boundary_index,
-            )
-            boundary_safe_lemma_candidates = [
-                candidate
-                for candidate in lemma_candidates
-                if candidate.boundary_crossings.isdisjoint(lemma_boundaries)
-            ]
-            if require_unambiguous:
-                if not boundary_safe_lemma_candidates:
-                    raise BoundaryUnrepresentableError(f"Unresolved lemma boundaries for {lemma!r} in {surface!r}")
-                if lemma in overrides:
-                    boundary_safe_lemma_candidates = [
-                        candidate for candidate in boundary_safe_lemma_candidates
-                        if candidate.tokens == overrides[lemma]
-                    ]
-                    if not boundary_safe_lemma_candidates:
-                        raise ValueError(f"Lemma override crosses a source boundary: {lemma!r}")
-                best_lemma_rank = min((-len(candidate.shortened), len(candidate.tokens))
-                                      for candidate in boundary_safe_lemma_candidates)
-                lemma_spellings = {candidate.tokens for candidate in boundary_safe_lemma_candidates
-                                   if (-len(candidate.shortened), len(candidate.tokens)) == best_lemma_rank}
-                if len(lemma_spellings) > 1:
-                    raise AmbiguousSegmentationError(f"Unresolved lemma segmentation for {lemma!r} in {surface!r}")
-            lemma_tokenizations.append(
-                min(
-                    boundary_safe_lemma_candidates or lemma_candidates,
-                    key=lambda candidate: (
-                        -len(candidate.shortened),
-                        len(candidate.tokens),
-                        candidate.legacy_key,
-                    ),
-                ).comparison_tokens
-            )
+        lemma_candidate = evidence(lemma)
+        if lemma_candidate is None:
+            continue
+        lemma_tokens = lemma_evidence(surface, lemma, lemma_candidate)
+        if lemma_tokens:
+            lemma_tokenizations.append(lemma_tokens)
+        if surface.startswith(lemma):
+            stem_tile_ends.update(tile_ends(lemma_candidate.tokens))
 
     def rank(candidate: Candidate) -> tuple[object, ...]:
+        stem_conflicts = len(tile_interiors(candidate.tokens) & stem_tile_ends) if stem_tile_ends else 0
         morphology_score = max(
             (common_prefix_length(candidate.comparison_tokens, lemma_tokens) for lemma_tokens in lemma_tokenizations),
             default=0,
         )
-        return (-len(candidate.shortened), -morphology_score, len(candidate.tokens), candidate.legacy_key)
+        return (
+            stem_conflicts, -len(candidate.shortened), -morphology_score,
+            len(candidate.tokens), candidate.legacy_key,
+        )
 
     selected = min(candidates, key=rank)
-    if require_unambiguous:
-        # A stable byte-order tie-break is reproducible, but is not linguistic
-        # evidence. Mixed-only words must not silently acquire such a decision.
-        best = rank(selected)[:-1]
-        tied = {candidate.tokens for candidate in candidates if rank(candidate)[:-1] == best}
-        if len(tied) > 1:
-            raise AmbiguousSegmentationError(f"Unresolved segmentation for {surface!r}: {sorted(tied)}")
-    if required_boundaries:
+    best = rank(selected)[:-1]
+    tied = [candidate for candidate in candidates if rank(candidate)[:-1] == best]
+    prefix_decided = False
+    if len({candidate.tokens for candidate in tied}) > 1:
+        if require_unambiguous:
+            # A stable byte-order tie-break is reproducible, but is not linguistic
+            # evidence. Mixed-only words must not silently acquire such a decision.
+            raise AmbiguousSegmentationError(
+                f"Unresolved segmentation for {surface!r}: {sorted({c.tokens for c in tied})}"
+            )
+        if vocabulary:
+            prefix_tokenizations = [
+                prefix_candidate.comparison_tokens
+                for end in range(2, len(surface))
+                if surface[:end] in vocabulary
+                for prefix_candidate in [evidence(surface[:end])]
+                if prefix_candidate is not None
+            ]
+
+            def prefix_score(candidate: Candidate) -> int:
+                return max(
+                    (common_prefix_length(candidate.comparison_tokens, tokens) for tokens in prefix_tokenizations),
+                    default=0,
+                )
+
+            if len({prefix_score(candidate) for candidate in tied}) > 1:
+                selected = min(tied, key=lambda candidate: (-prefix_score(candidate), candidate.legacy_key))
+                prefix_decided = True
+    if prefix_decided:
+        reason = "prefixWord"
+    elif required_boundaries:
         reason = "authoritativeBoundary"
     else:
         reason = "morphology" if lemma_tokenizations and len(candidates) > 1 else "orthography"
@@ -572,6 +746,8 @@ def generate(
     shortened_counts: Counter[str] = Counter()
     resolution_counts: Counter[str] = Counter()
     ambiguous_before = 0
+    vocabulary = frozenset(words)
+    selection_cache: dict[object, Candidate | None] = {}
 
     for surface in words:
         candidates = enumerate_candidates(surface)
@@ -589,6 +765,8 @@ def generate(
                 overrides,
                 lemmas,
                 boundary_index,
+                vocabulary=vocabulary,
+                cache=selection_cache,
             )
         except BoundaryUnrepresentableError:
             excluded.append((surface, "authoritative_boundary_unrepresentable"))

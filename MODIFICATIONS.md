@@ -9,6 +9,22 @@ complete license is in `COPYING.MPL`.
 
 ## Change history
 
+- **2026-12-01 (tile segmentation fix, generator 1.4 / mixed 2.1):** Fixed
+  four causes of wrong physical tiles at compound and suffix seams, found by
+  the dictionary-proposal validation. (1) `cssz`, `zssz` and `szzs` are two
+  whole digraphs, never a shortened double after a letter it would complete:
+  `kulcsszó` is K U L CS SZ Ó, `varázsszó` V A R Á ZS SZ Ó. (2) A lemma counts
+  as evidence only up to where its spelling leaves the word's: the verb `sül`
+  no longer turns the SZ of `szétsült` into S Z. (3) A lemma's tiles are chosen
+  with its own morphology, so `szászsága` follows `szászság` (SZ Á SZ S).
+  (4) A word that starts with its lemma keeps the lemma's tile breaks before
+  any shortened-double reading: `spiccszerű` is S P I C C SZ. Remaining ties
+  use reviewed words the surface starts with (`cipész` in `cipészség`) before
+  byte order. No surfaces change; 55 words of up to 10 letters and 456 up to
+  12 letters change tiles. Their wrong arrangements and K U L C SZ SZ Ó-style
+  compatibility aliases are dropped (Fredrik's decision, 2026-12-01). Not
+  yet published.
+
 - **2026-11-28 (player feedback):** Removed the exact surface `co`, which is
   not a Hungarian word; it came only from morphdb.hu as an interjection and is
   absent from the Magyar Ispell dictionary. Evidence:

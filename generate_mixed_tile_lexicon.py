@@ -34,7 +34,7 @@ PLAYABLE_TOKENS = (*CLASSIC_TOKENS, "X", "Y")
 TOKEN_ID = {token: index + 1 for index, token in enumerate(PLAYABLE_TOKENS)}
 LOWER_TOKENS = tuple(token.lower() for token in PLAYABLE_TOKENS)
 MULTIGRAPHS = tuple(token for token in LOWER_TOKENS if len(token) > 1)
-GENERATOR_VERSION = "2.0.0"
+GENERATOR_VERSION = "2.1.0"
 
 
 def normalize(value: str) -> str:
@@ -91,13 +91,14 @@ def digest(path: Path) -> str:
 
 
 def resolve_segmentation(surface: str, overrides: dict[str, tuple[str, ...]],
-                         lemmas: dict[str, tuple[str, ...]], boundaries: BoundaryIndex):
+                         lemmas: dict[str, tuple[str, ...]], boundaries: BoundaryIndex,
+                         cache: dict | None = None):
     candidates = enumerate_candidates(surface, LOWER_TOKENS)
     if surface not in overrides and not lemmas.get(surface):
         raise ValueError(f"Missing source lemma evidence for segmentation of {surface!r}")
     selected, reason = select_candidate(
         surface, candidates, overrides, lemmas, boundaries,
-        playable_tokens=LOWER_TOKENS, require_unambiguous=True,
+        playable_tokens=LOWER_TOKENS, require_unambiguous=True, cache=cache,
     )
     required = boundaries_for_surface(surface, lemmas, boundaries)
     if not selected.boundary_crossings.isdisjoint(required):
@@ -138,9 +139,10 @@ def complete_segmentations(words: set[str], classic: dict[str, tuple[str, ...]],
             raise ValueError(f"Mixed override changes an existing classic analysis: {surface!r}")
     overrides.update(mixed_overrides)
     resolved, unresolved = [], []
+    selection_cache: dict = {}
     for surface in missing:
         try:
-            canonical, evidence = resolve_segmentation(surface, overrides, lemmas, boundaries)
+            canonical, evidence = resolve_segmentation(surface, overrides, lemmas, boundaries, selection_cache)
             classic[surface] = canonical
             resolved.append(evidence)
         except ValueError as error:
